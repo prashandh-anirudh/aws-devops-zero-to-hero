@@ -1,8 +1,19 @@
 #!/bin/bash
 set -e
 
-# Pull the Docker image from Docker Hub
-echo
+IMAGE="prashandh/simple-python-flask-app:latest"
 
-# Run the Docker image as a container
-echo
+echo "Pulling Docker image..."
+docker pull "$IMAGE"
+
+echo "Removing previous container..."
+docker rm -f flask-app 2>/dev/null || true
+
+echo "Starting Flask container..."
+docker run -d \
+  --name flask-app \
+  --restart unless-stopped \
+  -p 80:5000 \
+  "$IMAGE"
+
+echo "Application started successfully"
