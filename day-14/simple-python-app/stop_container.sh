@@ -1,5 +1,8 @@
 #!/bin/bash
 set -e
 
-# Stop the running container (if any)
-echo "Hi"
+echo "Stopping existing Flask container..."
+
+docker rm -f flask-app 2>/dev/null || true
+
+echo "Container stopped"
